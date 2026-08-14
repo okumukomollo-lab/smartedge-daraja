@@ -62,8 +62,8 @@ module.exports = async (req, res) => {
     if (!prompt || typeof prompt !== 'string') {
       return res.status(400).json({ success: false, error: 'A "prompt" string is required.' });
     }
-    if (prompt.length > 6000) {
-      return res.status(400).json({ success: false, error: 'Prompt is too long (max 6000 characters).' });
+    if (prompt.length > 20000) {
+      return res.status(400).json({ success: false, error: 'Prompt is too long (max 20000 characters).' });
     }
     const systemPrompt = SYSTEM_PROMPTS[mode] || SYSTEM_PROMPTS.content;
 
