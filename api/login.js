@@ -37,7 +37,7 @@ function phoneKey(s) {
   return d;
 }
 
-// Attempts per minute: per IP and per account name (stops guessing PINs one by one).
+// Attempts per minute: per IP (100, so a whole class on one school wifi can log in together) and per account name (6) (stops guessing PINs one by one).
 const tries = new Map();
 function limited(key, max) {
   const now = Date.now(), e = tries.get(key) || { n: 0, t: now };
@@ -65,7 +65,7 @@ module.exports = async (req, res) => {
     }
     const id = identifier.trim(), sec = secret.trim();
     const ip = (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || (req.socket && req.socket.remoteAddress) || 'unknown';
-    if (limited('ip:' + ip, 20) || limited('acct:' + role + ':' + id.toLowerCase(), 6)) {
+    if (limited('ip:' + ip, 100) || limited('acct:' + role + ':' + id.toLowerCase(), 6)) {
       return res.status(429).json({ success: false, error: 'Too many attempts. Please wait a minute and try again.' });
     }
 
